@@ -68,8 +68,8 @@ void *threadfunc(void *param)
 		while (true) {
 			pthread_cond_wait(&resume[id], &mutex);
 
-			// start working if no other thread is working
-			if (running_thread == -1) break;
+			// start working if no other thread is working, or if we're shutting down
+			if (running_thread == -1 || global_work == 0) break;
 		}
 
 		// if we are globally finished end the thread
