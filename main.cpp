@@ -215,7 +215,10 @@ int main(int argc, char** argv)
 
 		// Wait until the next 100ms interval or until a task is done
 		int sleep = (100 - (get_time_stamp() % 100)) % 100;
-		if (num_of_alive_tasks > 0) {
+		pthread_mutex_lock(&mutex);
+		int alive_tasks = num_of_alive_tasks;
+		pthread_mutex_unlock(&mutex);
+		if (alive_tasks > 0) {
 			timed_wait_for_task_complition(sleep);
 		} else {
 			std::cout << "All the tasks missed the deadline" << std::endl;

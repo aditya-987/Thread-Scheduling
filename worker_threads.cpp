@@ -179,7 +179,9 @@ void *threadfunc(void *param)
 
 	std::cout << " - [Thread " << id << "] Complete" << std::endl;
 	if (fail) {
+		pthread_mutex_lock(&mutex);
 		num_of_alive_tasks--;
+		pthread_mutex_unlock(&mutex);
 		std::cout << " - [Thread " << id << "] Missed deadline" << std::endl;
 	}
 
