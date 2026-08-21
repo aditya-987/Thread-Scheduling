@@ -31,7 +31,6 @@ The goal is to emulate real-time operating system behavior, manually controlling
 ### RM (Rate Monotonic)
 - Priority is based on the **shortest period**.
 - Like EDF but with static priority assignment.
-- Requires manual implementation of preemptive logic (optional for extra credit).
 
 ---
 
